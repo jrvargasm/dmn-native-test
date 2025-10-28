@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20230324/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20230324/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" xmlns:kie="https://kie.org/dmn/extensions/1.0" expressionLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/" namespace="https://kie.org/dmn/_D2B38902-1499-4553-A19F-4E5FFD7701EB" id="_342D31C9-EBEC-4B3C-9AC9-813380BE705B" name="DMN_FD0E59E6-2B7F-43AF-84DD-857B6981C2B7">
+  <itemDefinition id="_0FA3BA87-3F73-45C8-A5F4-BA97D375E40D" name="OutputDto" isCollection="false" typeLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/">
+    <description>Output data</description>
+    <itemComponent id="_2097F92B-0013-4C4D-A38F-263C602A2302" name="res2" isCollection="false" typeLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/">
+      <typeRef>number</typeRef>
+    </itemComponent>
+    <itemComponent id="_F7E2A742-7145-40FC-BD06-1115B81FBF80" name="res1" isCollection="false" typeLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/">
+      <typeRef>string</typeRef>
+    </itemComponent>
+  </itemDefinition>
+  <itemDefinition id="_134E6DE2-E55A-4D9B-AE9C-CB72A8AA9CEA" name="InputDto" isCollection="false" typeLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/">
+    <description>Input data</description>
+    <itemComponent id="_DE5D6AFD-0C7F-4943-97B4-09EDE5CA6B87" name="data3" isCollection="true" typeLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/">
+      <typeRef>string</typeRef>
+    </itemComponent>
+    <itemComponent id="_E2FA26C5-16FB-48BF-B8B1-802AEF417751" name="data2" isCollection="false" typeLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/">
+      <typeRef>number</typeRef>
+    </itemComponent>
+    <itemComponent id="_C5D9C8E5-A4DC-46E6-B06A-DD80AAFE3DA2" name="data1" isCollection="false" typeLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/">
+      <typeRef>boolean</typeRef>
+    </itemComponent>
+  </itemDefinition>
+  <inputData name="dto" id="_FD513F6F-3C3D-4262-A6B0-E5C661B28728">
+    <variable name="dto" id="_E928C77F-FA51-4ED6-A5BA-BDD3DF7C4E17" typeRef="InputDto" />
+  </inputData>
+  <decision name="result" id="_809479B7-C694-4C4C-BE4E-1782D03F64A6">
+    <variable id="_95F268F8-7FFF-4AED-AAB7-693F5E4FFB38" typeRef="OutputDto" name="result" />
+    <informationRequirement id="_681776B9-56CE-47DE-9B75-A51876C1C591">
+      <requiredInput href="#_FD513F6F-3C3D-4262-A6B0-E5C661B28728" />
+    </informationRequirement>
+    <decisionTable id="_66FC43E7-53D8-4E93-96ED-480B93B32600" typeRef="OutputDto" hitPolicy="FIRST" label="result">
+      <input id="_2579CE5E-E742-4CB8-B972-41C36F635C9C">
+        <inputExpression id="_FDD16C58-E641-4BBD-9286-F9D0A1517A6D" typeRef="string">
+          <text>dto.data3</text>
+        </inputExpression>
+      </input>
+      <input id="_811C7354-1ED3-4EB1-BC2B-BC330B371197">
+        <inputExpression id="_7ED2BEE6-5593-4B38-B5B9-243B30C60CFE" typeRef="number">
+          <text>dto.data2</text>
+        </inputExpression>
+      </input>
+      <input id="_54614888-FA9C-41DF-9E9F-587CD49FABFA">
+        <inputExpression id="_F606F712-9BF6-474E-9CD3-3A7279D81528" typeRef="boolean">
+          <text>dto.data1</text>
+        </inputExpression>
+      </input>
+      <output id="_373EC9E2-460A-42AA-BB31-9D8958D00A6F" name="res2" typeRef="number" />
+      <output id="_7D743BC3-2F0D-4BFE-A4EA-EA065A38C513" name="res1" typeRef="string" />
+      <annotation name="Annotations" />
+      <rule id="_210A6D72-A208-42EE-A250-866D2D44F521">
+        <inputEntry id="_B2348A09-91B8-49F5-A381-B8BBE0BCCD3C">
+          <text>[&quot;A&quot;,&quot;B&quot;]</text>
+        </inputEntry>
+        <inputEntry id="_5D53F768-D69F-4382-8D64-2445D0356E36">
+          <text>0</text>
+        </inputEntry>
+        <inputEntry id="_07EF7D76-0C20-4CA4-B48C-62DCC9FFF441">
+          <text>true</text>
+        </inputEntry>
+        <outputEntry id="_CF15EC07-AD2C-4A39-91EC-45968302248D">
+          <text>0</text>
+        </outputEntry>
+        <outputEntry id="_C7047185-8A20-44AF-B7C6-E773C50D3FE3">
+          <text>&quot;A&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text></text>
+        </annotationEntry>
+      </rule>
+      <rule id="_1853D7BC-F9C9-44E1-AA0D-FF80349ABC46">
+        <inputEntry id="_6A04AA1C-7843-48E8-A9D1-B633633A0909">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_95486A29-BCC4-41CD-AAFE-23CD89A366F2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_FAF159BA-D206-469F-9A1C-CB7F8BAED686">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="_A00AF464-1C72-4008-94C5-22C57FD39FE3">
+          <text>99</text>
+        </outputEntry>
+        <outputEntry id="_DCC53BAD-826D-4846-A662-5C4030EDBA52">
+          <text>&quot;C&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>// Your annotations here</text>
+        </annotationEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="_77AD2066-D75D-4464-8071-3A8802630AAD" name="Default DRD" useAlternativeInputDataShape="false">
+      <di:extension>
+        <kie:ComponentsWidthsExtension>
+          <kie:ComponentWidths dmnElementRef="_66FC43E7-53D8-4E93-96ED-480B93B32600">
+            <kie:width>60</kie:width>
+            <kie:width>118</kie:width>
+            <kie:width>118</kie:width>
+            <kie:width>118</kie:width>
+            <kie:width>118</kie:width>
+            <kie:width>118</kie:width>
+            <kie:width>240</kie:width>
+          </kie:ComponentWidths>
+        </kie:ComponentsWidthsExtension>
+      </di:extension>
+      <dmndi:DMNShape id="_C54ECF5C-6110-45E3-9853-6844B6D2733C" dmnElementRef="_FD513F6F-3C3D-4262-A6B0-E5C661B28728" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="100" y="300" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_E6ADD8A4-65D6-459B-801E-01B0012AAF9B" dmnElementRef="_809479B7-C694-4C4C-BE4E-1782D03F64A6" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="100" y="100" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNEdge id="_9CAE7FC3-5185-4C67-B7A3-B7B0CDB2CC25-AUTO-TARGET" dmnElementRef="_681776B9-56CE-47DE-9B75-A51876C1C591" sourceElement="_C54ECF5C-6110-45E3-9853-6844B6D2733C" targetElement="_E6ADD8A4-65D6-459B-801E-01B0012AAF9B">
+        <di:waypoint x="180" y="340" />
+        <di:waypoint x="180" y="140" />
+      </dmndi:DMNEdge>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>
