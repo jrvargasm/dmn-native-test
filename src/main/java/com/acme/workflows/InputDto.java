@@ -1,5 +1,8 @@
 package com.acme.workflows;
 
+import io.quarkus.runtime.annotations.RegisterForReflection;
+
+@RegisterForReflection
 public class InputDto {
     private boolean data1;
     private float data2;
